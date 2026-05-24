@@ -1,0 +1,632 @@
+.delta-root {
+  background: #020617;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.delta-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.delta-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(2, 6, 23, 0.88);
+  border-bottom: 1px solid #1e293b;
+  backdrop-filter: blur(10px);
+}
+
+.delta-header__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+
+.delta-title__h1 {
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.delta-title__sep {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.delta-badges {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.delta-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid #334155;
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+}
+.delta-badge--t1 {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  background: rgba(14, 116, 144, 0.14);
+}
+.delta-badge--t2 {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  background: rgba(6, 95, 70, 0.14);
+}
+
+.delta-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.delta-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.delta-status__label {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.delta-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.delta-dot--idle {
+  background: #475569;
+}
+.delta-dot--live {
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45);
+  animation: deltaPulse 2s ease-in-out infinite;
+}
+@keyframes deltaPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    opacity: 0.78;
+  }
+}
+
+.delta-chips {
+  display: none;
+  gap: 8px;
+  font-size: 12px;
+}
+@media (min-width: 640px) {
+  .delta-chips {
+    display: flex;
+  }
+}
+
+.delta-chip {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #1e293b;
+  background: rgba(15, 23, 42, 0.5);
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.delta-chip__value {
+  margin-left: 6px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.delta-chip__value--ok {
+  color: #34d399;
+}
+.delta-chip__value--bad {
+  color: #f87171;
+}
+
+.delta-clock {
+  color: #64748b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-main {
+  padding: 24px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.delta-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+  margin-bottom: 10px;
+}
+.delta-section__title {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+}
+.delta-section__sub {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.delta-card {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.delta-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.delta-card__head--compact {
+  margin-bottom: 12px;
+}
+
+.delta-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.delta-card__sub {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.delta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.delta-btn {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, border-color 0.15s, color 0.15s;
+  border: 1px solid transparent;
+}
+
+.delta-btn--primary {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.delta-btn--primary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+.delta-btn--danger {
+  background: transparent;
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+.delta-btn--danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.08);
+}
+.delta-btn--ghost {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: #334155;
+}
+.delta-btn--ghost:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.35);
+}
+.delta-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.delta-grid {
+  display: grid;
+  gap: 14px;
+}
+.delta-grid--controls {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .delta-grid--controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .delta-grid--controls {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.delta-grid--metrics {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .delta-grid--metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1280px) {
+  .delta-grid--metrics {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.delta-grid--charts {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .delta-grid--charts {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.delta-grid--bottom {
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 1280px) {
+  .delta-grid--bottom {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.delta-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.delta-field__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.delta-field__value {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #334155;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 2px solid #0f172a;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.delta-alert {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.08);
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.delta-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #1e293b;
+  color: #64748b;
+  font-size: 12px;
+}
+.delta-foot__value {
+  color: #cbd5e1;
+}
+
+.delta-card--metric {
+  padding: 16px;
+}
+.delta-metric__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+.delta-metric__value {
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.delta-metric__hint {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.delta-progress {
+  margin-top: 12px;
+  height: 8px;
+  background: rgba(30, 41, 59, 0.75);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.delta-progress__fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.delta-text--ok {
+  color: #34d399;
+}
+.delta-text--bad {
+  color: #f87171;
+}
+.delta-text--warn {
+  color: #fbbf24;
+}
+.delta-text--info {
+  color: #38bdf8;
+}
+
+.delta-card--chart {
+  padding: 16px;
+}
+
+.delta-live {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.delta-canvasWrap {
+  padding: 6px 0 2px;
+}
+
+.delta-donut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 6px;
+}
+.delta-donut__center {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+}
+.delta-donut__pct {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #f87171;
+}
+.delta-donut__lbl {
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.delta-donut__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-top: 1px solid #1e293b;
+  margin-top: 10px;
+  padding-top: 12px;
+}
+.delta-mini {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.delta-miniVal {
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+.delta-card--audit {
+  padding: 16px;
+}
+.delta-audit {
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0.55);
+}
+.delta-audit__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 72px 120px 140px 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid #1e293b;
+  background: rgba(15, 23, 42, 0.92);
+}
+.delta-audit__body {
+  max-height: 320px;
+  overflow: auto;
+}
+.delta-audit__body::-webkit-scrollbar {
+  width: 6px;
+}
+.delta-audit__body::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+.delta-audit__row {
+  display: grid;
+  grid-template-columns: 72px 120px 140px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+}
+.delta-audit__row:hover {
+  background: rgba(30, 41, 59, 0.35);
+}
+.delta-audit__ts {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.delta-audit__actor {
+  color: #94a3b8;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.delta-audit__detail {
+  color: #cbd5e1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.delta-pill--processed {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+.delta-pill--bot {
+  background: rgba(248, 113, 113, 0.12);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+.delta-pill--rl {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.delta-pill--oos {
+  background: rgba(100, 116, 139, 0.16);
+  color: #94a3b8;
+  border-color: rgba(100, 116, 139, 0.35);
+}
+.delta-pill--default {
+  background: rgba(100, 116, 139, 0.12);
+  color: #94a3b8;
+  border-color: rgba(100, 116, 139, 0.3);
+}
+
+.delta-auditMeta {
+  display: flex;
+  gap: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+.delta-kv__v {
+  margin-left: 6px;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.delta-card--side {
+  padding: 16px;
+}
+.delta-keyspace {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+.delta-key {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.delta-key__t {
+  color: #64748b;
+}
+.delta-divider {
+  margin: 14px 0;
+  height: 1px;
+  background: rgba(30, 41, 59, 0.85);
+}
+.delta-note {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
